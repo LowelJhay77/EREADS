@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "ERead Mobile",
+    "slug": "eread-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.eread.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.eread.mobile",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "navigationBar": {
+        "visible": false,
+        "behavior": "overlay-swipe"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "eread",
+    "extra": {
+      "supabaseUrl": "https://mafppwsfjgzabwicvzdf.supabase.co",
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hZnBwd3Nmamd6YWJ3aWN2emRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM3NzU2MDMsImV4cCI6MjA3OTM1MTYwM30.4me5tqML6dQLsGApjFPr2QQcwqhdfv97Md9-fqoC8-U"
+    },
+    "plugins": [
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Allow ERead to access your microphone for recording reading assessments."
+        }
+      ]
+    ],
+    "updates": {
+      "enabled": false,
+      "fallbackToCacheTimeout": 0
+    }
+  }
+}

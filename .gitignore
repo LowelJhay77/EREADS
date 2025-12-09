@@ -1,0 +1,14 @@
+# Dependencies
+node_modules
+node_modules/
+**/node_modules/
+
+# Environment variables (SENSITIVE - DO NOT UPLOAD)
+.env
+.env.local
+.env.*.local
+**/.env
+
+# OS files
+.DS_Store
+Thumbs.db

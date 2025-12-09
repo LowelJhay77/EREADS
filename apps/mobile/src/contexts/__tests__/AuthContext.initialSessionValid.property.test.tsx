@@ -1,0 +1,52 @@
+import * as fc from 'fast-check';
+import React from 'react';
+import { renderHook, waitFor } from '@testing-library/react-native';
+import { AuthProvider, useAuth } from '../AuthContext';
+import { supabase } from '../../api/supabaseClient';
+
+jest.mock('../../api/supabaseClient', () => ({
+  supabase: {
+    auth: {
+      getSession: jest.fn(),
+      onAuthStateChange: jest.fn(),
+      signOut: jest.fn(),
+      refreshSession: jest.fn(),
+    },
+  },
+}));
+
+/**
+ * Feature: session-persistence, Property 4: INITIAL_SESSION with valid session restores state
+ * Validates: Requirements 4.4
+ */
+describe('Property 4: INITIAL_SESSION restores state', () => {
+  it('restores state for any valid INITIAL_SESSION', async () => {
+    await fc.assert(
+      fc.asyncProperty(
+        fc.uuid(),
+        fc.emailAddress(),
+        async (userId, email) => {
+          jest.clearAllMocks();
+          const mockSession = { access_token: 'token', user: { id: userId, email }, expires_at: Date.now() + 3600 };
+
+          (supabase.auth.getSession as jest.Mock).mockResolvedValue({ data: { session: mockSession }, error: null });
+          (supabase.auth.onAuthStateChange as jest.Mock).mockImplementation((cb) => {
+            cb('INITIAL_SESSION', mockSession);
+            return { data: { subscription: { unsubscribe: jest.fn() } } };
+          });
+
+          const { result } = renderHook(() => useAuth(), {
+            wrapper: ({ children }) => <AuthProvider>{children}</AuthProvider>,
+          });
+
+          await waitFor(() => expect(result.current.isInitialized).toBe(true));
+
+          expect(result.current.session).not.toBeNull();
+          expect(result.current.user?.id).toBe(userId);
+          expect(result.current.user?.email).toBe(email);
+        }
+      ),
+      { numRuns: 10 }
+    );
+  });
+});
